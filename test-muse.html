@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мила — личный дневник</title>
+<meta name="description" content="Мила. Личный дневник о системе, спокойствии и эстетике повседневности.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,800;1,7..72,400;1,7..72,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF5EB;
+    --cream:#FFFDF7;
+    --ink:#1E352C;
+    --ink-2:#43584F;
+    --muted:#5C6E66;
+    --accent:#B44A28;
+    --accent-dark:#8F371C;
+    --sage:#DCE7D4;
+    --sage-deep:#29453A;
+    --sand:#F0E4CD;
+    --yellow:#F3D98B;
+    --line:rgba(30,53,44,.16);
+    --line-strong:rgba(30,53,44,.28);
+    --radius:22px;
+    --shadow:0 18px 40px rgba(30,53,44,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Manrope",system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(30,53,44,.10) 1px, transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  ::selection{background:var(--yellow);color:var(--ink)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .skip{
+    position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;
+    padding:12px 18px;z-index:100;border-radius:0 0 12px 0;font-weight:700;text-decoration:none;
+  }
+  .skip:focus{left:0}
+  .wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--accent-dark);
+  }
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent);border-radius:2px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--ink);color:#FFFDF7;text-decoration:none;font-weight:800;
+    padding:14px 22px;border-radius:999px;border:2px solid var(--ink);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);transform:translateY(-2px)}
+  .btn--ghost{background:transparent;color:var(--ink)}
+  .btn--ghost:hover{background:var(--ink);color:#fff}
+  .hand{font-family:"Caveat",cursive;color:var(--accent-dark)}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,245,235,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:16px 0;flex-wrap:wrap;
+  }
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800}
+  .logo-mark{
+    width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-family:"Literata",serif;font-size:22px;font-weight:800;
+    border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  }
+  .logo-text{line-height:1.1}
+  .logo-text strong{font-family:"Literata",serif;font-size:21px;letter-spacing:.02em}
+  .logo-text span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .menu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;list-style:none}
+  .menu a{
+    text-decoration:none;font-weight:700;font-size:15px;padding:9px 14px;border-radius:999px;color:var(--ink-2);
+  }
+  .menu a:hover{background:var(--sage);color:var(--ink)}
+  .menu a.cta{background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink)}
+  .menu a.cta:hover{background:var(--ink);color:#fff}
+
+  /* HERO */
+  .hero{padding:64px 0 30px;text-align:center;position:relative;overflow:hidden}
+  .hero-badge{
+    display:inline-block;background:var(--cream);border:1.5px solid var(--line-strong);
+    padding:8px 16px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.06em;
+    box-shadow:3px 3px 0 var(--sage);transform:rotate(-1deg);
+  }
+  h1{
+    font-family:"Literata",serif;font-weight:800;line-height:.95;letter-spacing:.01em;
+    font-size:clamp(72px,14vw,168px);margin:20px 0 6px;text-transform:uppercase;
+  }
+  h1 .dot{color:var(--accent)}
+  .hero-phrase{
+    font-family:"Literata",serif;font-style:italic;font-weight:600;
+    font-size:clamp(24px,4vw,42px);line-height:1.25;max-width:720px;margin:14px auto 0;color:var(--ink);
+  }
+  .hero-phrase mark{background:linear-gradient(transparent 62%, var(--yellow) 62%);color:inherit;padding:0 4px}
+  .hero-sub{max-width:560px;margin:16px auto 0;color:var(--muted);font-size:17px}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+  .hero-photo-wrap{position:relative;max-width:760px;margin:44px auto 0}
+  .hero-photo{
+    width:100%;aspect-ratio:4/3;object-fit:cover;
+    border-radius:220px 220px 22px 22px;
+    border:2px solid var(--ink);box-shadow:10px 12px 0 var(--sage), 0 24px 50px rgba(30,53,44,.18);
+  }
+  .note{
+    position:absolute;background:var(--cream);border:1.5px solid var(--line-strong);
+    padding:12px 16px;border-radius:14px;font-size:14px;font-weight:700;max-width:200px;text-align:left;
+    box-shadow:var(--shadow);line-height:1.4;
+  }
+  .note--left{left:-70px;top:18%;transform:rotate(-6deg)}
+  .note--right{right:-70px;bottom:14%;transform:rotate(5deg)}
+  .note .hand{font-size:24px;line-height:1}
+  .tape{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);
+    width:140px;height:30px;background:rgba(243,217,139,.85);border-left:1px dashed rgba(30,53,44,.3);border-right:1px dashed rgba(30,53,44,.3);
+  }
+
+  .ticker{
+    margin:56px 0 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+    background:var(--yellow);overflow:hidden;white-space:nowrap;
+  }
+  .ticker-inner{display:flex;gap:0;padding:12px 0;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;width:max-content;animation:move 22s linear infinite}
+  .ticker-inner span{padding:0 22px}
+  @keyframes move{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-inner{animation:none} html{scroll-behavior:auto}}
+
+  /* SECTIONS */
+  section{padding:84px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+  h2{font-family:"Literata",serif;font-size:clamp(36px,6vw,58px);line-height:1.05;font-weight:800;margin-top:12px}
+  h2 em{font-style:italic;color:var(--accent);font-weight:600}
+  .section-head p{max-width:420px;color:var(--muted)}
+
+  /* DIARY */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:var(--cream);border:2px solid var(--ink);border-radius:var(--radius);
+    padding:26px 24px 24px;display:flex;flex-direction:column;gap:14px;
+    box-shadow:6px 6px 0 var(--line);transition:transform .2s ease, box-shadow .2s ease;text-decoration:none;position:relative;
+  }
+  .card:hover{transform:translateY(-6px) rotate(-.3deg);box-shadow:10px 12px 0 var(--sage)}
+  .card:nth-child(2){transform:rotate(.6deg)}
+  .card:nth-child(2):hover{transform:translateY(-6px) rotate(.2deg)}
+  .card-top{display:flex;justify-content:space-between;align-items:center}
+  .num{font-family:"Literata",serif;font-size:34px;font-weight:800;color:transparent;-webkit-text-stroke:1.6px var(--ink);line-height:1}
+  .tag{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+    padding:7px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--sage);
+  }
+  .tag--warm{background:var(--yellow)}
+  .tag--peach{background:#F6CDB4}
+  .card h3{font-family:"Literata",serif;font-size:26px;line-height:1.2;font-weight:800}
+  .card p{color:var(--ink-2);font-size:15.5px;flex:1}
+  .card-meta{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line-strong);padding-top:16px;font-size:13px;font-weight:700;color:var(--muted)}
+  .read{color:var(--accent-dark);font-weight:800}
+  .card:hover .read{text-decoration:underline;text-underline-offset:4px}
+
+  /* ABOUT */
+  .about{background:var(--cream);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  .about-quote{
+    font-family:"Literata",serif;font-size:clamp(26px,3.6vw,38px);line-height:1.35;font-weight:600;margin-top:18px;
+  }
+  .about-quote .hand{font-size:1.15em}
+  .about-text p{color:var(--ink-2);margin-bottom:16px;font-size:17px}
+  .facts{list-style:none;margin-top:24px;display:grid;gap:12px}
+  .facts li{
+    display:flex;gap:14px;align-items:flex-start;background:var(--paper);
+    border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-weight:600;
+  }
+  .facts b{
+    flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-size:15px;
+  }
+  .signature{font-family:"Caveat",cursive;font-size:38px;color:var(--ink);margin-top:8px;transform:rotate(-2deg);display:inline-block}
+
+  /* SUBSCRIBE */
+  .subscribe-box{
+    background:var(--sage-deep);color:#F5F1E6;border-radius:32px;border:2px solid var(--ink);
+    padding:clamp(32px,6vw,64px);box-shadow:10px 10px 0 var(--yellow);position:relative;overflow:hidden;
+  }
+  .subscribe-box::after{
+    content:"✉";position:absolute;right:18px;top:-18px;font-size:150px;opacity:.10;line-height:1;pointer-events:none;
+  }
+  .subscribe-box h2{color:#fff}
+  .subscribe-box h2 em{color:var(--yellow)}
+  .subscribe-box p{color:#D8E2D5;max-width:540px;margin-top:14px}
+  .subscribe-box .eyebrow{color:var(--yellow)}
+  .subscribe-box .eyebrow::before{background:var(--yellow)}
+  form{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:1}
+  label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  input[type="email"]{
+    flex:1 1 280px;padding:17px 20px;border-radius:999px;border:2px solid transparent;
+    font:inherit;font-weight:600;color:var(--ink);background:#FFFDF7;
+  }
+  input[type="email"]::placeholder{color:#6B7A72}
+  .form-btn{background:var(--accent);border-color:var(--accent);color:#fff;cursor:pointer;font:inherit}
+  .form-btn:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .form-note{font-size:13px;color:#B9C8B4;margin-top:14px;position:relative;z-index:1}
+  .contacts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+  .contacts a{
+    color:#fff;text-decoration:none;font-weight:800;border:1.5px solid rgba(255,255,255,.45);
+    padding:10px 16px;border-radius:999px;font-size:14px;
+  }
+  .contacts a:hover{background:#fff;color:var(--ink)}
+
+  footer{padding:36px 0 44px}
+  .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:26px;color:var(--muted);font-size:14px}
+  .footer-inner nav{display:flex;gap:18px;flex-wrap:wrap}
+  .footer-inner a{text-decoration:none;font-weight:700;color:var(--ink-2)}
+  .footer-inner a:hover{text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:900px){
+    .cards{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr;gap:32px}
+    .note{display:none}
+    .hero{padding-top:44px}
+    section{padding:64px 0}
+    .subscribe-box{box-shadow:6px 6px 0 var(--yellow)}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 28px)}
+    .nav{justify-content:center;text-align:center}
+    .menu{justify-content:center}
+    .hero-photo{border-radius:120px 120px 18px 18px;box-shadow:6px 8px 0 var(--sage)}
+    .btn{width:100%;justify-content:center}
+    form{flex-direction:column}
+    .form-btn{justify-content:center;width:100%}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="Мила — на главную">
+      <span class="logo-mark" aria-hidden="true">М</span>
+      <span class="logo-text"><strong>Мила</strong><span>личный дневник</span></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <ul class="menu">
+        <li><a href="#diary">Дневник</a></li>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#subscribe" class="cta">Подписаться</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="hero-badge">✦ заметки о жизни, порядке и тишине</span>
+      <h1>Мила<span class="dot">.</span></h1>
+      <p class="hero-phrase">Порядок снаружи — <mark>тишина внутри</mark>,<br>а красота начинается с будней.</p>
+      <p class="hero-sub">Пишу дневник о том, как наводить порядок в делах и в голове, замедляться и находить эстетику в самых обычных днях.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#diary">Читать дневник →</a>
+        <a class="btn btn--ghost" href="#about">Немного обо мне</a>
+      </div>
+
+      <div class="hero-photo-wrap">
+        <span class="tape" aria-hidden="true"></span>
+        <img class="hero-photo" src="mila_hero_800.jpg" width="800" height="600" alt="Мила — автор дневника, портрет в мягком естественном свете">
+        <div class="note note--left" aria-hidden="true"><span class="hand">сегодня:</span><br>чай, список дел<br>и окно без спешки</div>
+        <div class="note note--right" aria-hidden="true"><span class="hand">маленькая радость</span><br>свежий лист в тетради ↺</div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-inner">
+        <span>система</span><span>✦</span><span>спокойствие</span><span>✦</span><span>повседневность</span><span>✦</span><span>порядок</span><span>✦</span><span>мысли</span><span>✦</span>
+        <span>система</span><span>✦</span><span>спокойствие</span><span>✦</span><span>повседневность</span><span>✦</span><span>порядок</span><span>✦</span><span>мысли</span><span>✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIARY -->
+  <section id="diary" aria-labelledby="diary-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Дневник</span>
+          <h2 id="diary-title">Свежие <em>записи</em></h2>
+        </div>
+        <p>Три темы, к которым я возвращаюсь снова и снова. Без громких выводов — просто честно и по порядку.</p>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="#diary" aria-label="Читать запись: Система, которая отпускает">
+          <div class="card-top"><span class="num" aria-hidden="true">01</span><span class="tag">Система</span></div>
+          <h3>Система, которая отпускает</h3>
+          <p>Как я перестала держать всё в голове: один список, одна папка, десять минут вечером — и утро больше не начинается с тревоги.</p>
+          <div class="card-meta"><span>12 мая · заметка</span><span class="read">Читать →</span></div>
+        </a>
+
+        <a class="card" href="#diary" aria-label="Читать запись: Спокойствие — это навык">
+          <div class="card-top"><span class="num" aria-hidden="true">02</span><span class="tag tag--warm">Спокойствие</span></div>
+          <h3>Спокойствие — это навык</h3>
+          <p>Паузы между делами, медленные прогулки и телефон в другой комнате. Делюсь тем, что реально помогает мне не суетиться.</p>
+          <div class="card-meta"><span>28 апреля · мысли</span><span class="read">Читать →</span></div>
+        </a>
+
+        <a class="card" href="#diary" aria-label="Читать запись: Эстетика повседневности">
+          <div class="card-top"><span class="num" aria-hidden="true">03</span><span class="tag tag--peach">Эстетика</span></div>
+          <h3>Эстетика повседневности</h3>
+          <p>Красивый завтрак, свет из окна, любимая кружка. Почему приятные мелочи — это не излишество, а часть заботы о себе.</p>
+          <div class="card-meta"><span>9 апреля · дневник</span><span class="read">Читать →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">Обо мне</span>
+        <h2 id="about-title">Привет! Я <em>Мила</em></h2>
+        <p class="about-quote">Я верю, что хороший день начинается не с подвигов, а с <span class="hand">порядка на столе</span> и тишины в голове.</p>
+        <span class="signature">— Мила</span>
+      </div>
+      <div class="about-text">
+        <p>Я веду этот дневник для себя — и для тех, кто устал от шума. Здесь я собираю мысли о системе в делах, спокойствии и простых ритуалах, которые делают будни теплее.</p>
+        <p>По профессии я организатор чужих и своих процессов, по-настоящему — любитель бумажных блокнотов, утреннего света и длинных прогулок без наушников.</p>
+        <ul class="facts">
+          <li><b aria-hidden="true">1</b><span><strong>Мой принцип:</strong> меньше дел — больше смысла в каждом из них.</span></li>
+          <li><b aria-hidden="true">2</b><span><strong>Мой ритуал:</strong> вечерний список на завтра и чашка чая у окна.</span></li>
+          <li><b aria-hidden="true">Мой дневник:</strong> место, где можно подумать вслух и ничего не доказывать.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE -->
+  <section id="subscribe" aria-labelledby="subscribe-title" style="padding-bottom:72px">
+    <div class="wrap">
+      <div class="subscribe-box">
+        <span class="eyebrow">Письма по воскресеньям</span>
+        <h2 id="subscribe-title">Тихая рассылка<br>без <em>шума</em></h2>
+        <p>Раз в неделю присылаю одну заметку из дневника и пару маленьких находок для порядка и спокойствия. Без спама — только по делу и с теплом.</p>
+        <form action="#" method="post" novalidate onsubmit="return false;">
+          <label for="email">Ваш адрес электронной почты</label>
+          <input id="email" name="email" type="email" placeholder="вы@example.com" autocomplete="email" required>
+          <button class="btn form-btn" type="submit">Подписаться →</button>
+        </form>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности. Отписаться можно в один клик.</p>
+        <div class="contacts" aria-label="Контакты">
+          <a href="mailto:hello@mila.example">hello@mila.example</a>
+          <a href="#" aria-label="Телеграм Милы">Telegram</a>
+          <a href="#" aria-label="Страница Милы ВКонтакте">ВКонтакте</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Мила. Личный дневник, написанный с любовью к порядку.</span>
+    <nav aria-label="Навигация в футере">
+      <a href="#diary">Дневник</a>
+      <a href="#about">Обо мне</a>
+      <a href="#subscribe">Подписка</a>
+      <a href="#main">Наверх ↑</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
