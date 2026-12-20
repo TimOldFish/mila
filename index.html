@@ -267,6 +267,43 @@
     footer a:hover {
       text-decoration: underline;
     }
+  
+    /* --- diary thumbnails + lightbox --- */
+    .post-card { position: relative; }
+    .post-thumb {
+      float: right;
+      width: 220px;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 4px 0 16px 26px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .post-thumb:hover { border-color: rgba(210, 168, 104, 0.45); transform: translateY(-2px); }
+    @media (max-width: 640px) {
+      .post-thumb { float: none; width: 100%; max-height: 420px; margin: 0 0 18px; }
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      z-index: 1000;
+      cursor: zoom-out;
+      backdrop-filter: blur(6px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(92vw, 900px);
+      max-height: 88vh;
+      border-radius: 10px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+    }
   </style>
 </head>
 <body>
@@ -310,6 +347,7 @@
         <div class="posts-grid" id="posts-container">
           <!-- Fallback post content -->
 <article class="post-card">
+            <img class="post-thumb" src="assets/diary/post-20261219.jpg" alt="Иллюстрация к записи" loading="lazy" data-full="assets/diary/post-20261219.jpg">
             <div class="post-header">
               <span class="post-date">19 декабря 2026</span>
             </div>
@@ -339,6 +377,7 @@
         const container = document.getElementById('posts-container');
         container.innerHTML = posts.map(p => `
           <article class="post-card">
+            ${p.image ? `<img class="post-thumb" src="${p.image}" alt="Иллюстрация к записи" loading="lazy" data-full="${p.image}">` : ''}
             <div class="post-header">
               <span class="post-date">${p.date}</span>
             </div>
@@ -348,6 +387,33 @@
         `).join('');
       })
       .catch(() => {});
+  </script>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр иллюстрации">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox');
+      var pic = document.getElementById('lightbox-img');
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t.classList && t.classList.contains('post-thumb')) {
+          pic.src = t.getAttribute('data-full') || t.src;
+          box.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        } else if (t === box || (t === pic && box.classList.contains('open'))) {
+          box.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && box.classList.contains('open')) {
+          box.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+    })();
   </script>
 </body>
 </html>
